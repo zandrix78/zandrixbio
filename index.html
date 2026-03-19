@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zandrix Bio - Link in Bio</title>
+    <meta name="description" content="Bio animada da Zandrix. Acesse nosso site, Facebook e faça seu orçamento via WhatsApp. Design futurista e tecnologia de ponta.">
+    
+    <!-- Google Fonts: Orbitron (Futuristic) & Outfit (Clean/Apple-like) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CORE VARIABLES & RESET --- */
+        :root {
+            --primary: #9D4EDD;
+            --primary-glow: #BB86FC;
+            --bg-deep: #050505;
+            --bg-accent: #0A0E27;
+            --text-white: #FFFFFF;
+            --text-purple-light: #E0AAFF;
+            --card-bg: rgba(10, 14, 39, 0.7);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-white);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            min-height: 100dvh; /* Mobile browser support (barra de endereço dinâmica) */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* --- 2. BACKGROUND EFFECTS --- */
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        /* Scanline effect (Optional TV noise) */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* --- 3. CONTAINER LAYOUT --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 2rem;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* --- 4. HERO SECTION --- */
+        .hero {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 30px rgba(157, 78, 221, 0.4);
+            animation: slowSpin 20s linear infinite, entryZoom 0.8s ease-out forwards;
+        }
+        
+        .logo-container:hover .logo-img {
+            box-shadow: 0 0 50px rgba(157, 78, 221, 0.8);
+        }
+
+        .brand-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-white);
+            text-shadow: 0 0 15px var(--primary);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+            background: linear-gradient(to right, #fff, #E0AAFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glitch Effect on Hover */
+        .brand-name:hover {
+            animation: glitch 0.2s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: var(--primary);
+            -webkit-text-fill-color: var(--primary);
+        }
+        @keyframes glitch {
+            0% { transform: translate(0); text-shadow: none; }
+            20% { transform: translate(-2px, 2px); text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; }
+            40% { transform: translate(-2px, -2px); text-shadow: 2px 0 #00ffff, -2px 0 #ff00ff; }
+            60% { transform: translate(2px, 2px); text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; }
+            80% { transform: translate(2px, -2px); text-shadow: 2px 0 #00ffff, -2px 0 #ff00ff; }
+            100% { transform: translate(0); text-shadow: none; }
+        }
+
+        /* Custom Cursor */
+        #cursor-dot, #cursor-ring {
+            position: fixed;
+            top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 50%;
+        }
+        #cursor-dot {
+            width: 8px; height: 8px;
+            background: white;
+        }
+        #cursor-ring {
+            width: 40px; height: 40px;
+            border: 1px solid var(--primary);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        body:hover #cursor-ring {
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--text-purple-light);
+            font-weight: 300;
+            letter-spacing: 1px;
+            opacity: 0;
+            /* Animation handled by JS typing effect */
+            /* animation: fadeInUp 1s ease-out 0.6s forwards; */
+            margin-top: 0.5rem;
+            border-right: 2px solid var(--primary); /* Cursor for typing */
+        }
+
+        /* --- 5. LINKS GRID --- */
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Mobile Default */
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 500px; /* Constrain width on mobile */
+        }
+
+        /* Desktop Layout Override */
+        @media (min-width: 900px) {
+            .links-grid {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 1000px;
+            }
+        }
+
+        /* --- 6. LINK CARDS --- */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: staggerSlide 0.6s ease-out forwards;
+        }
+
+        /* Stagger Delays */
+        .card:nth-child(1) { animation-delay: 0.8s; } /* Site */
+        .card:nth-child(2) { animation-delay: 1.0s; } /* Facebook */
+        .card:nth-child(3) { animation-delay: 1.2s; } /* WhatsApp */
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .card span {
+            color: var(--text-white);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        /* Hover Effects */
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-glow);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.2);
+            background: rgba(157, 78, 221, 0.1);
+        }
+
+        .card:hover i {
+            transform: rotate(10deg) scale(1.1);
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .card:hover span {
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        /* WhatsApp Highlight */
+        .card.highlight {
+            border-color: rgba(157, 78, 221, 0.6);
+            background: rgba(157, 78, 221, 0.1);
+        }
+        
+        .card.highlight:hover {
+            box-shadow: 0 10px 40px rgba(157, 78, 221, 0.4);
+            background: rgba(157, 78, 221, 0.2);
+        }
+
+        /* Efeito de transparência para Desktop (com mouse) */
+        @media (hover: hover) and (pointer: fine) {
+            .card {
+                background: transparent;
+                backdrop-filter: none;
+            }
+            .card:hover {
+                /* Readiciona o fundo e o blur no hover (cores já definidas nas regras de hover originais) */
+                backdrop-filter: blur(10px);
+            }
+        }
+
+        /* --- 7. FOOTER --- */
+        footer {
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.5s forwards;
+        }
+
+        /* Sound Toggle */
+        .sound-toggle {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 50px; height: 50px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--primary);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 100; color: white; font-size: 1.2rem;
+        }
+
+        /* --- 8. ANIMATIONS KEYFRAMES --- */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes entryZoom {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes staggerSlide {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .container { padding: 1rem; } /* Menos espaçamento nas bordas */
+            #cursor-dot, #cursor-ring { display: none; } /* Desativa cursor customizado no mobile */
+            .brand-name { font-size: clamp(2rem, 8vw, 3rem); } /* Fonte escala fluidamente */
+            .logo-container { width: 120px; height: 120px; }
+            
+            /* Otimização dos Cards para Toque */
+            .card { 
+                flex-direction: row; 
+                justify-content: flex-start; 
+                padding: 1rem; 
+                min-height: 60px; /* Área de toque garantida */
+            }
+            .card:active { transform: scale(0.98); background: rgba(157, 78, 221, 0.2); } /* Feedback visual ao tocar */
+            .card i { font-size: 1.5rem; width: 40px; text-align: center; }
+            .card span { font-size: 1rem; text-align: left; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Background -->
+    <video id="bg-video" autoplay loop muted playsinline>
+        <source src="https://i.imgur.com/iRs0exl.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Sound Toggle -->
+    <div class="sound-toggle" id="sound-btn" onclick="toggleSound()">
+        <i class="fas fa-volume-mute"></i>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <a href="https://www.instagram.com/zandrixbr" target="_blank" class="logo-container" aria-label="Ir para Instagram">
+                <img src="https://i.imgur.com/w28Wu0f.png" alt="Logo Zandrix" class="logo-img">
+            </a>
+            <h1 class="brand-name">ZANDRIX</h1>
+            <p class="tagline" id="tagline-text"></p>
+        </header>
+
+        <!-- Links Section -->
+        <section class="links-grid">
+            <!-- Link 1: Site -->
+            <a href="https://zandrix78.github.io/zandrix/?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="card" onmouseenter="playHover()" onclick="playClick()">
+                <i class="fas fa-globe"></i>
+                <span>Visite Nosso Site</span>
+            </a>
+
+            <!-- Link 2: Facebook -->
+            <a href="https://www.facebook.com/61588314909280/" target="_blank" class="card" onmouseenter="playHover()" onclick="playClick()">
+                <i class="fab fa-facebook-f"></i>
+                <span>Siga no Facebook</span>
+            </a>
+
+            <!-- Link 3: WhatsApp (Highlighted) -->
+            <a href="https://api.whatsapp.com/send/?phone=5533998154570&text&type=phone_number&app_absent=0" target="_blank" class="card highlight" onmouseenter="playHover()" onclick="playClick()">
+                <i class="fab fa-whatsapp"></i>
+                <span>Fazer Orçamento</span>
+            </a>
+        </section>
+
+        <footer>
+            <p>Transformamos empresas em presenças digitais profissionais</p>
+            <p style="margin-top: 5px;">© 2024 Zandrix</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for Particle System -->
+    <script>
+        // --- NEW FEATURES START --- //
+
+        // 1. Audio System (Web Audio API - No external files)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let soundEnabled = false;
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.querySelector('#sound-btn i');
+            if (soundEnabled) {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                icon.className = 'fas fa-volume-up';
+                playClick(); // Feedback sound
+            } else {
+                icon.className = 'fas fa-volume-mute';
+            }
+        }
+
+        function playHover() {
+            if (!soundEnabled) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.type = 'sine';
+            // Futuristic chirp: high pitch rapid slide
+            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);
+            
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        function playClick() {
+            if (!soundEnabled) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.type = 'square';
+            // Tech confirm sound
+            osc.frequency.setValueAtTime(200, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(50, audioCtx.currentTime + 0.15);
+            
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.15);
+        }
+
+        // 2. Typing Effect
+        const taglineText = "Futuro Digital | Design Futurista";
+        const taglineEl = document.getElementById('tagline-text');
+        let typeIndex = 0;
+
+        function typeWriter() {
+            if (typeIndex < taglineText.length) {
+                taglineEl.innerHTML += taglineText.charAt(typeIndex);
+                typeIndex++;
+                setTimeout(typeWriter, 50); // Speed
+            } else {
+                taglineEl.style.opacity = 1; // Ensure visibility
+            }
+        }
+        // Start typing after header animation
+        setTimeout(typeWriter, 1200);
+
+        // 3. Custom Cursor & Tilt Effect
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorRing = document.getElementById('cursor-ring');
+        const cards = document.querySelectorAll('.card');
+
+        document.addEventListener('mousemove', (e) => {
+            // Move cursor
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+            
+            // Delayed follow for ring
+            setTimeout(() => {
+                cursorRing.style.left = e.clientX + 'px';
+                cursorRing.style.top = e.clientY + 'px';
+            }, 50);
+        });
+
+        // --- NEW FEATURES END --- //
+    </script>
+</body>
+</html>
